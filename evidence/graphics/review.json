@@ -1,0 +1,10 @@
+{
+  "play_entrance": "passed",
+  "access_entrance": "passed",
+  "runtime_errors": [],
+  "screenshots": [
+    "play-fixed.png",
+    "access-fixed.png",
+    "world-fixed.png"
+  ]
+}

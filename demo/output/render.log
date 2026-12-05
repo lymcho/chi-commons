@@ -1,0 +1,2 @@
+[aist#1:0/pcm_s16le @ 0xb89010480] Guessed Channel Layout: mono
+[swscaler @ 0xb89fc8000] deprecated pixel format used, make sure you did set range correctly

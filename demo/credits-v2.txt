@@ -1,0 +1,17 @@
+CHI Commons — 30-second landscape design walkthrough, revision 2
+
+This is a staged animation, not a recording of a finished game. Interaction choices, character movement, and saving are simulated. The guide is fictional. No AI chat service or attendee matching is connected.
+
+Original scenery and prop artwork: the user's public Country Bumpkin' project at https://github.com/lymcho/rpgmaker_games
+Source sheets: img/tilesets/chase_buildings.png, Outside_C.png, Home_Inside_B.png. Props: img/doodads/coffee&breakfast.png, picnic.png, vase01.png, stool.png, backpack01.png.
+The moving character and room guide are newly drawn scalable vector figures, with four orientations, gait linked to distance, and acceleration/deceleration. Additional room geometry is newly drawn in the style of the user's Mapshots. No license for redistributing the original game assets is inferred; this is a private concept deliverable for their creator.
+
+Research example: CHI 2026 programme, https://chidigitalexperience.org/data/chi2026/latest.json
+Paper: Decoupling of Usefulness and Novelty: Evaluating the Impact of Generative AI on Design Outputs and Novice Designers' Creative Thinking
+DOI: https://doi.org/10.1145/3772318.3791329
+The short description in the animation is a summary based on the supplied abstract, not a quotation of the full paper.
+Programme data © ACM CHI 2027, licensed under CC BY-NC-SA 4.0.
+Licence: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Video: 1920 × 1080, 30 fps, 30 seconds. Original synthesized interaction sounds; no narration.
+Editable animation: film-v2.html and film-v2.js (uses adjacent assets folder).

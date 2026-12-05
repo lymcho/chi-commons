@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CHI · A small world of questions</title>
+<style>html,body{margin:0;background:#eaeaea;height:100%;overflow:hidden}body{display:grid;place-items:center}canvas{display:block;height:100vh;max-width:100vw;object-fit:contain;cursor:pointer}button{position:fixed;right:16px;bottom:12px;border:1px solid #aaa;background:#eaeaea;padding:9px 14px;font:12px sans-serif;border-radius:3px;color:#333}button:hover{border-color:#222}@media(prefers-reduced-motion:reduce){canvas{scroll-behavior:auto}}</style>
+<canvas id="scene" width="1080" height="1920" aria-label="Thirty-second simulated CHI research exploration walkthrough"></canvas><button id="replay">Replay demo ↻</button>
+<script>
+const canvas=document.getElementById('scene'),c=canvas.getContext('2d');
+const W=360,H=640,BG='#eaeaea',INK='#222321',SOFT='#64655f',ACC='#c84c2c';
+const imgs={}; const START=performance.now(); let start=START,manual=false;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)},lerp=(a,b,t)=>a+(b-a)*t;
+const research={title:"Decoupling of Usefulness and Novelty",subtitle:"Evaluating the Impact of Generative AI on Design Outputs and Novice Designers’ Creative Thinking",summary:"In a 36-person ad-design study, GenAI-supported work was judged more novel, but not more useful.",doi:"10.1145/3772318.3791329"};
+function path(points,col=INK,width=.65,fill=null){c.beginPath();for(let i=0;i<points.length;i++){if(!i)c.moveTo(...points[i]);else c.lineTo(...points[i]);}c.lineWidth=width;c.strokeStyle=col;if(fill){c.fillStyle=fill;c.fill()}c.stroke()}
+function line(x1,y1,x2,y2,col=INK,width=.65){path([[x1,y1],[lerp(x1,x2,.47)+.3,lerp(y1,y2,.47)-.3],[x2,y2]],col,width)}
+function rect(x,y,w,h,fill=null,stroke=INK,lw=.65){if(fill){c.fillStyle=fill;c.fillRect(x,y,w,h)}if(stroke)path([[x+.2,y],[x+w,y+.2],[x+w-.2,y+h],[x,y+h-.2],[x+.2,y]],stroke,lw)}
+function round(x,y,w,h,r,fill,stroke=INK,lw=.65){c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.lineWidth=lw;c.strokeStyle=stroke;c.stroke()}}
+function text(s,x,y,size=10,col=INK,weight='400',align='left',font='Arial'){c.font=`${weight} ${size}px ${font}`;c.fillStyle=col;c.textAlign=align;c.fillText(s,x,y)}
+function wrap(s,x,y,max,size=11,lineH=17,col=INK,weight='400'){let words=s.split(' '),row='',cy=y;c.font=`${weight} ${size}px Arial`;for(const word of words){let n=row?row+' '+word:word;if(c.measureText(n).width>max&&row){text(row,x,cy,size,col,weight);row=word;cy+=lineH}else row=n}if(row)text(row,x,cy,size,col,weight);return cy+lineH}
+function sign(label,x,y,w=null){w=w||label.length*5.8+12;round(x,y,w,20,2.5,INK,null);text(label,x+w/2,y+13.6,10,BG,'400','center','monospace')}
+function dot(x,y,active=false,t=0){c.beginPath();c.arc(x,y,active?5.3:3.4,0,Math.PI*2);c.strokeStyle=active?ACC:INK;c.lineWidth=.8;c.stroke();c.beginPath();c.arc(x,y,1.3,0,Math.PI*2);c.fillStyle=active?ACC:INK;c.fill()}
+function plant(x,y,s=1){c.save();c.translate(x,y);c.scale(s,s);path([[-7,0],[-6,12],[-3,15],[4,15],[7,12],[8,0],[-7,0]]);for(let i=0;i<6;i++){let endx=(i-2.5)*4,endy=-20-(i%3)*6;path([[0,0],[endx*.5,endy*.4],[endx,endy],[endx*.65,endy*.3],[1,0]],INK,.6)}c.restore()}
+function tree(x,y,s=1){c.save();c.translate(x,y);c.scale(s,s);path([[-1,8],[-1,-17],[-8,-27],[-10,-38],[-7,-32],[-4,-26],[-4,-43],[-1,-35],[1,-21],[6,-34],[8,-38],[6,-25],[2,-14],[2,8]]);line(-4,8,5,8);c.restore()}
+function building(x,y,w,h,label){let d=18;path([[x,y],[x+d,y-11],[x+w+d,y-10],[x+w,y+1],[x,y]],INK,.8,BG);path([[x+w,y+1],[x+w+d,y-10],[x+w+d,y+h-7],[x+w,y+h+3],[x+w,y+1]],INK,.8,BG);path([[x,y],[x+w,y+1],[x+w,y+h+3],[x+1,y+h],[x,y]],INK,.8,BG);const dx=x+w*.38,dy=y+h-29;path([[dx,dy+29],[dx,dy+5],[dx+5,dy],[dx+13,dy+5],[dx+13,dy+29],[dx,dy+29]],INK,.6,INK);line(dx+2,dy+28,dx+2,dy+7,BG,.5);line(dx+7,dy+17,dx+10,dy+17,BG,.5);for(let i=0;i<2;i++){rect(x+12+i*19,y+19,9,12,INK);line(x+14+i*19,y+20,x+14+i*19,y+29,BG,.5)}sign(label,x+w*.5-label.length*2.8-6,y+h*.47)}
+function bench(x,y){path([[x,y],[x+31,y-5],[x+31,y+6],[x,y+11],[x,y]]);for(let i=0;i<3;i++)line(x,y+3+i*2.5,x+31,y-2+i*2.5);path([[x-2,y+12],[x+30,y+7],[x+37,y+12],[x+3,y+18],[x-2,y+12]]);line(x+3,y+18,x+3,y+25);line(x+34,y+13,x+34,y+20);line(x,y+11,x,y+21)}
+function lamp(x,y){path([[x,y],[x,y-49],[x+2,y-53],[x+14,y-53],[x+14,y-50]]);c.beginPath();c.ellipse(x+12,y-50,5,2,0,0,Math.PI*2);c.fillStyle=INK;c.fill();line(x-4,y+1,x+4,y+1)}
+function sprite(name,x,y,walk=false,t=0,dir=0,size=40){let im=imgs[name];if(!im)return;let f=walk?[0,1,2,1][Math.floor(t*7)%4]:1;c.drawImage(im,f*64,dir*64,64,64,x-size/2,y-size,size,size)}
+function bubble(s,x,y,w=86){round(x,y,w,24,4,BG);path([[x+12,y+24],[x+13,y+29],[x+18,y+24]],INK,.6,BG);text(s,x+w/2,y+15,9,INK,'400','center')}
+function header(title,back=false){rect(0,0,360,66,BG,null);text(back?'‹  '+title:title,21,29,10,INK,'500');text('CONCEPT SIMULATION',339,28,6.7,SOFT,'400','right');line(21,44,339,44,'#cbccc7',.5)}
+function journal(x=323,y=57,checked=false){rect(x,y,12,15,BG);line(x+3,y+4,x+9,y+4);line(x+3,y+7,x+9,y+7);line(x+3,y+10,x+7,y+10);line(x-2,y+3,x+1,y+3);line(x-2,y+7,x+1,y+7);if(checked){c.beginPath();c.arc(x+13,y,4,0,Math.PI*2);c.fillStyle=ACC;c.fill()}}
+function caption(step,title,sub,alpha=1){c.save();c.globalAlpha=alpha;rect(0,544,360,96,BG,null);line(21,545,339,545,'#c9cac5',.6);text(step,21,565,7.4,ACC,'600');text(title,21,588,17,INK,'500');text(sub,21,609,9.3,SOFT);c.restore()}
+function tap(x,y,t,start,duration=.8){let q=(t-start)/duration;if(q<0||q>1)return;c.save();c.globalAlpha=Math.sin(q*Math.PI)*.8;c.beginPath();c.arc(x,y,6+q*12,0,Math.PI*2);c.strokeStyle=ACC;c.lineWidth=1.2;c.stroke();c.beginPath();c.arc(x,y,2.1,0,Math.PI*2);c.fillStyle=ACC;c.fill();c.restore()}
+function marker(x,y){c.beginPath();c.ellipse(x,y+1,10,3,0,0,Math.PI*2);c.strokeStyle=ACC;c.lineWidth=.7;c.stroke()}
+function guideScene(t){header('AI & US',true);journal(323,57,t>=19.1);line(24,181,163,181);line(163,181,198,147);line(198,147,336,147);line(163,181,163,113);line(24,181,24,193); // sparse room walls
+ // bookshelf
+ let x=34,y=216;path([[x,y],[x+40,y-16],[x+57,y-7],[x+17,y+11],[x,y]],INK,.7,BG);path([[x+17,y+11],[x+57,y-7],[x+57,y+75],[x+17,y+94],[x+17,y+11]],INK,.7,BG);path([[x,y],[x+17,y+11],[x+17,y+94],[x,y+84],[x,y]],INK,.7,BG);for(let row=0;row<3;row++){line(x+18,y+32+row*27,x+56,y+15+row*27);for(let b=0;b<5;b++){let xx=x+22+b*6,yy=y+25+row*27-b*2.7;path([[xx,yy],[xx,yy-15],[xx+4,yy-17],[xx+4,yy-2]],INK,.6)}}sign('RESEARCH',26,191,61);
+ // terminal
+ path([[279,210],[304,198],[325,205],[300,218],[279,210]],INK,.7,BG);path([[279,210],[300,218],[300,251],[279,243],[279,210]],INK,.7,BG);path([[300,218],[325,205],[325,237],[300,251]],INK,.7,BG);rect(282,215,14,23,INK);path([[286,222],[291,228],[286,232]],BG,.5,BG);path([[279,246],[300,255],[324,241],[324,259],[300,274],[279,264],[279,246]],INK,.65,BG);sign('WATCH',279,177,48);
+ // table
+ path([[102,330],[177,313],[224,337],[146,356],[102,330]],INK,.75,BG);line(102,330,102,364);line(146,356,146,388);line(224,337,224,371);line(104,334,146,360);line(146,360,222,341);
+ // loose research pages
+ const pages=[[[123,331],[137,328],[145,338],[131,341]],[[159,331],[174,328],[182,338],[166,342]],[[191,335],[205,332],[212,342],[197,345]]];pages.forEach((p,i)=>{path([...p,p[0]],t>=15&&i===1?ACC:INK,.65,BG);for(let z=0;z<3;z++)line(p[0][0]+4+z,p[0][1]+3+z*2,p[0][0]+9+z,p[0][1]+2+z*2,SOFT,.4)});
+ // chair + plant + wall clock
+ path([[91,330],[81,324],[81,302],[91,295],[91,330],[99,335],[88,341],[78,335],[81,333]],INK,.65,BG);line(79,335,79,355);line(98,336,98,355);plant(298,376,1.05);c.beginPath();c.arc(278,123,9,0,Math.PI*2);c.fillStyle=INK;c.fill();line(278,123,278,117,BG,.7);line(278,123,282,121,BG,.7);
+ // door
+ path([[34,475],[34,449],[38,438],[44,434],[50,439],[52,447],[52,475]],INK,.8,INK);path([[30,475],[30,447],[35,436],[43,431],[50,434]],INK,.65);line(38,474,49,471,BG,.5);
+ // guide
+ sprite('guide',249,324,false,t,0,42);if(t<23.7)bubble('…',233,269,28);
+ let px=180,py=464,walking=false,dir=3;
+ if(t>=12&&t<15.3){let q=ease((t-12)/3.3);px=lerp(180,171,q);py=lerp(464,375,q);walking=true;dir=3}
+ else if(t>=15.3&&t<21.1){px=171;py=375;dir=3}
+ else if(t>=21.1&&t<23.7){let q=ease((t-21.1)/2.6);px=lerp(171,224,q);py=lerp(375,331,q);walking=true;dir=2}
+ else if(t>=23.7){px=224;py=331;dir=2}
+ marker(px,py-1);sprite('player',px,py,walking,t,dir,44);
+ dot(56,177,t<15.5);dot(301,164,false);
+ if(t>=12&&t<15.4){c.save();c.setLineDash([3,5]);path([[180,434],[179,414],[173,389]],ACC,.8);c.restore()}
+ if(t>=14.7&&t<16.1)bubble('Read a summary',127,282,100);
+ tap(170,335,t,14.9);tap(249,304,t,21);
+}
+function town(t){let scroll=lerp(0,215,ease((t-2.5)/4.7));c.save();c.beginPath();c.rect(0,48,360,495);c.clip();c.translate(0,-scroll);
+ building(17,137,69,115,'PLAY');building(250,288,62,128,'AI & US');building(24,538,75,124,'ACCESS');building(251,741,67,113,'CARE');tree(137,146,.7);tree(326,551,.7);lamp(219,425);bench(26,434);plant(332,387,.7);plant(126,649,.7);line(0,267,18,267);line(316,416,359,416);line(0,660,25,660);sprite('guide',120,329,false,t,0,33);bubble('…',108,282,23);
+ c.restore();header('CHI COMMONS');journal();
+ let px=180,py=430,dir=0,walk=t>=2.7&&t<7.1;
+ if(t>=7.4){let q=ease((t-7.4)/2.2);px=lerp(180,281,q);py=lerp(430,201,q);dir=3;walk=t<9.6}
+ marker(px,py-1);sprite('player',px,py,walk,t,dir,44);
+ if(t>=7&&t<9.8){c.save();c.setLineDash([3,5]);path([[191,405],[236,335],[282,204]],ACC,.8);c.restore();round(269,172,18,34,2,null,ACC,1);}
+ tap(280,193,t,7.15);if(t>=3.1&&t<5){let q=(t-3.1)/1.9;c.save();c.globalAlpha=Math.sin(q*Math.PI)*.65;line(329,407-q*58,329,446-q*58,ACC,1);path([[326,412-q*58],[329,407-q*58],[332,412-q*58]],ACC,1);c.restore()}
+}
+function paper(t){let a=ease((t-16)/.55)*(1-ease((t-20.6)/.45));if(a<=0)return;c.save();c.globalAlpha=a;c.fillStyle='rgba(234,234,234,.45)';c.fillRect(0,66,360,478);let y=lerp(398,230,a);round(22,y,316,296,3,'#f6f6f2',INK,.7);text('FROM THE CHI 2026 PROGRAMME',38,y+23,7.2,SOFT,'500');text('×',321,y+22,17,INK,'400','center');let cy=wrap(research.title,38,y+51,271,20,25,INK,'500');cy=wrap(research.subtitle,38,cy+1,278,9.2,13,SOFT);cy=wrap(research.summary,38,cy+14,273,11,17);line(38,y+236,321,y+236,'#c6c7c1',.5);text('View publication ↗',38,y+257,9.4);if(t>=19.1){round(205,y+244,115,26,3,ACC,null);text('✓  Saved to journal',262,y+261,9.4,'#fff','400','center')}else{round(218,y+244,102,26,3,null,INK);text('＋ Save to journal',269,y+261,9.4,INK,'400','center')}text('DOI: '+research.doi,38,y+282,7.1,SOFT);tap(273,y+257,t,18.8);c.restore()}
+function dialogue(t){let a=ease((t-23.7)/.5);if(a<=0)return;c.save();c.globalAlpha=a;let y=lerp(570,354,a);round(18,y,324,176,3,'#f2f2ee',INK,.7);sign('ROOM GUIDE',29,y+12,78);text('Fictional character',117,y+26,7.2,SOFT);text('×',326,y+25,14);text('What are you curious about?',30,y+58,12);line(29,y+76,330,y+76,'#bcbdb7',.5);text('›',31,y+100,17,ACC);text('How AI changes creative work',46,y+99,10.2);line(29,y+115,330,y+115,'#bcbdb7',.5);text('Show me something unexpected',46,y+141,10.2);tap(175,y+96,t,26.2);if(t>26.8){c.fillStyle='#f2f2ee';c.fillRect(29,y+41,302,126);text('A useful place to begin:',30,y+62,11);wrap('Try the research table. One paper asks whether more novel designs are also more useful.',30,y+85,278,11,17);text('Return to the room →',30,y+148,10,ACC)}c.restore()}
+function intro(t){let a=(1-ease((t-2.3)/.6));if(a<=0)return;c.save();c.globalAlpha=a;c.fillStyle='rgba(234,234,234,.96)';c.fillRect(0,46,360,497);text('CHI COMMONS',25,180,9,ACC,'600');text('A small world',24,221,30,INK,'400','left','Georgia');text('of questions.',24,258,30,INK,'400','left','Georgia');wrap('Research discovery, one encounter at a time.',25,292,264,12,19,SOFT);sprite('player',182,388,true,t,0,60);line(150,389,213,389,'#b7b8b2',.5);text('Your hand-drawn world. A new way into CHI.',180,447,9.3,SOFT,'400','center');c.restore()}
+function outro(t){let a=ease((t-28.1)/.7);if(a<=0)return;c.save();c.globalAlpha=a;rect(0,46,360,594,BG,null);sprite('player',178,247,false,t,0,55);text('Follow a question.',180,300,24,INK,'400','center','Georgia');text('Find your people.',180,330,24,INK,'400','center','Georgia');text('Scroll to travel. Tap to approach.',180,373,11,SOFT,'400','center');text('CHI COMMONS',180,424,9,ACC,'600','center');text('A simulated prototype · original game artwork',180,587,8,SOFT,'400','center');text('Historical programme data © ACM CHI 2027',180,609,7.3,SOFT,'400','center');text('CC BY-NC-SA 4.0',180,623,7.3,SOFT,'400','center');c.restore()}
+window.renderAt=function(t){t=clamp(t,0,30);c.setTransform(3,0,0,3,0,0);c.clearRect(0,0,360,640);rect(0,0,360,640,BG,null);if(t<10.3){town(t);caption('01 / WANDER','Let curiosity lead.','Scroll down to travel through the world.')}else{guideScene(t);if(t<16)caption('02 / APPROACH','Tap an object. Walk over.','A desk, a screen, a person—each opens a discovery.');else if(t<21.1)caption('03 / DISCOVER','A real question from CHI.','Read a summary. Keep something worth returning to.');else caption('04 / CONNECT','Start with a conversation.','A fictional guide helps you find a research thread.');paper(t);dialogue(t)}
+ if(t>=9.7&&t<10.7){let a=t<10.2?ease((t-9.7)/.5):1-ease((t-10.2)/.5);c.fillStyle=`rgba(234,234,234,${a})`;c.fillRect(0,46,360,498)}intro(t);outro(t);rect(21,637,318,1.3,'#d0d1cb',null);rect(21,637,318*t/30,1.3,ACC,null);return t;};
+window.ready=Promise.all(['player','guide'].map(name=>new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>{imgs[name]=im;resolve()};im.onerror=reject;im.src='assets/'+name+'.png'}))).then(()=>{window.isReady=true;function frame(now){if(!manual)window.renderAt(Math.min((now-start)/1000,30));requestAnimationFrame(frame)}requestAnimationFrame(frame)});
+window.setManual=()=>{manual=true};document.getElementById('replay').onclick=()=>{manual=false;start=performance.now()};
+</script></html>

@@ -1,0 +1,18 @@
+CHI Commons — 30-second concept simulation
+
+This is a staged animation, not a recording of a finished game. Interaction choices, character movement, and saving are simulated. The guide is fictional. No AI chat service or attendee matching is connected.
+
+Original character sprites: the user's public Country Bumpkin' project at https://github.com/lymcho/rpgmaker_games
+Player: img/characters/$protagonist.png
+Guide: img/characters/$generic_man01.png
+The room and street scenery in the animation are newly drawn in code, using the user's original Mapshots as visual references. No license for redistributing the original game assets is inferred; this is a private concept deliverable for their creator.
+
+Research example: CHI 2026 programme, https://chidigitalexperience.org/data/chi2026/latest.json
+Paper: Decoupling of Usefulness and Novelty: Evaluating the Impact of Generative AI on Design Outputs and Novice Designers' Creative Thinking
+DOI: https://doi.org/10.1145/3772318.3791329
+The short description in the animation is a summary based on the supplied abstract, not a quotation of the full paper.
+Programme data © ACM CHI 2027, licensed under CC BY-NC-SA 4.0.
+Licence: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Video: 1080 × 1920, 30 fps, 30 seconds. Original synthesized interaction sounds; no narration.
+Editable animation: film.html (uses adjacent assets folder).

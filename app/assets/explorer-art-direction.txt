@@ -1,0 +1,20 @@
+Explorer artwork · built-in image generation
+
+Reference: the approved 04-hand-drawn-world.png mockup.
+
+Final generation prompt:
+Create a professional game character sprite atlas based on the tiny orange-coated explorer in the attached hand-drawn world. Reference image is STYLE REFERENCE ONLY. Do not reproduce its app UI. Make a beautifully hand-illustrated adult traveller, original confident fine black pen line, restrained monochrome plus muted burnt-orange coat, mature elegant anatomy, understated face and softly tousled short hair, relaxed shoulders and a small dark satchel. Five-and-a-half-heads-tall adult proportions. Pale grey trousers, simple dark walking shoes. Quiet, charming travel-journal illustration with clean simple shapes that read clearly at 50px tall. No glossy shading, big cartoon head, huge eyes, helmet hair, stick limbs, or detached arms.
+
+ONE SPRITE SHEET: EXACTLY 4 equal columns by 3 equal rows on a LANDSCAPE canvas. Twelve isolated full-body poses total. No grid lines, no labels, no text. Absolutely flat uniform LIGHT GREY background RGB(234,234,234), hex #EAEAEA, edge to edge in all gaps. No shadows, paper texture, gradients, floor line or environmental objects. All figures same size and same relative baseline per cell, ample empty padding between figures and at all sheet edges. Entire head, hands, coat and shoes inside every cell.
+
+GRID:
+COLUMN 1 faces front; COLUMN 2 faces back; COLUMN 3 faces left profile; COLUMN 4 faces right profile.
+ROW 1 neutral standing posture, both feet planted naturally, arms relaxed.
+ROW 2 walking pose A, left leg forward, opposite arm forward.
+ROW 3 walking pose B, right leg forward, opposite arm forward.
+Keep one consistent character in all twelve: identical hairstyle, face, burnt-orange mid-thigh coat, pale grey trousers, dark shoes and small graphite satchel. Real alternating leg poses, knees gently bending, connected sleeves, natural hand placement. Walking rather than running. Restrained beautiful linework and asymmetry, sophisticated adult character, coherent anatomy. This atlas will be used directly in a mobile game; exact four-column, three-row organisation and all twelve complete figures are essential.
+
+Implementation notes:
+The generated background is removed at runtime, and non-coat colours are
+neutralised to fit the world. The atlas has individually measured row bands
+and head anchors to avoid clipping and inconsistent sprite registration.

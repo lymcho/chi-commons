@@ -1,0 +1,7 @@
+{
+  "real_touch_swipe": "passed",
+  "touch_targets": "passed",
+  "long_title_hierarchy": "passed",
+  "visible_save_control": "passed",
+  "runtime_errors": []
+}

@@ -1,0 +1,16 @@
+{
+  "video": "chi-commons-30s-landscape-v2.mp4",
+  "duration_seconds": 30,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "full_decode": "passed",
+  "visual_review": [
+    "opening scenery",
+    "phone framing",
+    "paper panel",
+    "NPC dialogue clearance",
+    "return to world"
+  ],
+  "original_video_preserved": true
+}

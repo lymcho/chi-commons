@@ -1,0 +1,40 @@
+ARTWORK
+Original visual references and artwork from the user's Country Bumpkin' project:
+https://github.com/lymcho/rpgmaker_games
+Reference maps: Mapshots/00_home_myroom.png, 00_home_outside.png,
+02_ChasecityE-loop.png, and club.png.
+Reused source artwork: img/tilesets/chase_buildings.png, Outside_C.png,
+Home_Inside_B.png; img/doodads/coffee&breakfast.png, picnic.png, vase01.png,
+stool.png, and backpack01.png.
+Additional scenery, interface, and scalable characters are newly drawn for
+this prototype, guided by the user's original artwork and approved mock.
+Reuse of the original artwork outside this project requires its owner's permission.
+
+PROGRAMME DATA
+Programme data © ACM CHI 2027, licensed under CC BY-NC-SA 4.0.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Source: https://chidigitalexperience.org/data/chi2026/latest.json
+Documentation: https://chidigitalexperience.org/programme-data/
+The app selects 18 contributions. “From the abstract” displays an excerpt
+from the supplied abstract; the full abstract is also available. Author,
+publication, and presentation-video information comes from the same feed.
+Topic rooms are editorial groupings rather than official programme categories.
+
+GUIDES
+All guide names, places and conversations are fictional editorial devices.
+The conversations are prewritten; they do not represent the paper authors.
+
+SMOOTH SCROLLING
+Lenis 1.3.30 by darkroom.engineering, licensed under the MIT License.
+https://lenis.darkroom.engineering/
+https://github.com/darkroomengineering/lenis
+The pinned browser module, stylesheet, and full license are stored locally
+in app/vendor/lenis/. There is no runtime CDN dependency.
+
+EXPLORER REVISION
+The current explorer is a generated ink illustration based on the approved
+hand-drawn direction. Source artwork: app/assets/explorer-atlas.png.
+Pose bounds and registration: app/assets/explorer-frames.js.
+Rendering keeps the coat coloured and the remaining artwork neutral.
+The original atlas is preserved; its background is keyed only when loaded.
+The earlier procedural explorer was replaced after visual feedback.
