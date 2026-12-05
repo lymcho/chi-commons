@@ -1,0 +1,54 @@
+{
+  "errors": [],
+  "screens": [
+    {
+      "screen": "01-question-compass",
+      "height": 621,
+      "contentBottom": 508,
+      "overflow": false
+    },
+    {
+      "screen": "02-explained-detour",
+      "height": 621,
+      "contentBottom": 544,
+      "overflow": false
+    },
+    {
+      "screen": "03-common-table",
+      "height": 621,
+      "contentBottom": 542,
+      "overflow": false
+    },
+    {
+      "screen": "04-question-card",
+      "height": 621,
+      "contentBottom": 522,
+      "overflow": false
+    },
+    {
+      "screen": "05-reflection",
+      "height": 621,
+      "contentBottom": 549,
+      "overflow": false
+    },
+    {
+      "screen": "06-personal-map",
+      "height": 621,
+      "contentBottom": 540,
+      "overflow": false
+    },
+    {
+      "screen": "07-across-years",
+      "height": 621,
+      "contentBottom": 525,
+      "overflow": false
+    },
+    {
+      "screen": "08-another-way-in",
+      "height": 621,
+      "contentBottom": 561,
+      "overflow": false
+    }
+  ],
+  "mobile_horizontal_overflow": false
+}

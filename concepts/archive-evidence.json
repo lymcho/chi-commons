@@ -1,0 +1,33 @@
+{
+  "method": "Case-insensitive whole-phrase match for generative AI or generative artificial intelligence in title or abstract. Each contribution counted once; all contribution types included. Frozen programme exports, not full paper text. Keyword prevalence, not popularity or quality.",
+  "rows": [
+    {
+      "year": 2023,
+      "total_contributions": 1548,
+      "matching_contributions": 9,
+      "percent": 0.6,
+      "source": "https://chidigitalexperience.org/data/chi2023/latest.json"
+    },
+    {
+      "year": 2024,
+      "total_contributions": 1756,
+      "matching_contributions": 86,
+      "percent": 4.9,
+      "source": "https://chidigitalexperience.org/data/chi2024/latest.json"
+    },
+    {
+      "year": 2025,
+      "total_contributions": 2407,
+      "matching_contributions": 177,
+      "percent": 7.4,
+      "source": "https://chidigitalexperience.org/data/chi2025/latest.json"
+    },
+    {
+      "year": 2026,
+      "total_contributions": 2782,
+      "matching_contributions": 222,
+      "percent": 8.0,
+      "source": "https://chidigitalexperience.org/data/chi2026/latest.json"
+    }
+  ]
+}

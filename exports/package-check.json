@@ -1,0 +1,12 @@
+{
+  "archive": "CHI-Commons-2026-12-04.zip",
+  "fresh_extraction": "passed",
+  "launcher_permissions": "passed",
+  "packaged_launcher": "passed",
+  "app_load": "passed",
+  "local_lenis_and_character_assets": "passed",
+  "room_and_paper_interactions": "passed",
+  "save_to_journal": "passed",
+  "failed_requests": [],
+  "runtime_errors": []
+}

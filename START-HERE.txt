@@ -1,0 +1,14 @@
+CHI COMMONS — COMPLETE PACKAGE
+
+Prototype: follow README.txt and Open CHI Commons.command.
+Concept companion: open exports/CHI-Commons-Concept-Companion.html directly in a browser; it works offline.
+Eight concept screens: concepts/screens/
+Presentation boards: concepts/boards/01-arrive-discover-connect.png and 02-reflect-return-include.png
+Earlier visual studies: mockups/
+Video materials: demo/
+Source, checks, and export tools are included.
+
+The concept companion illustrates proposed extensions beyond the working prototype.
+Previous ZIP snapshots are omitted to avoid duplicating their contents.
+
+Compact package: duplicate full-page gallery screenshots are omitted. All eight individual screens, both presentation boards, and the full offline companion remain included.

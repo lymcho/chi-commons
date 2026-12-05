@@ -1,0 +1,23 @@
+{
+  "offline_errors": [],
+  "screen_count": 8,
+  "external_dependencies": 0,
+  "width_checks": [
+    {
+      "width": 1440,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 390,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 320,
+      "horizontal_overflow": false
+    }
+  ]
+}
